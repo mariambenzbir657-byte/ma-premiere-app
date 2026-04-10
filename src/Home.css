@@ -1,0 +1,351 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Conteneur principal */
+.accueil-simple {
+  background: white;
+  border-radius: 25px;
+  padding: 50px;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* En-tête */
+.en-tete-simple {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.en-tete-simple h1 {
+  font-size: 3rem;
+  color: #2d3748;
+  margin-bottom: 15px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sous-titre {
+  color: #718096;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+/* Formulaire */
+.selection-form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Sections de sélection */
+.section-select {
+  background: #f8f9fa;
+  border-radius: 15px;
+  padding: 30px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.section-select:hover {
+  border-color: #cbd5e0;
+}
+
+.section-select h2 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #4a5568;
+  font-size: 1.4rem;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.section-select h2 .icon {
+  font-size: 1.8rem;
+}
+
+/* Selects traditionnels */
+.section-select select {
+  width: 100%;
+  padding: 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  background: white;
+  color: #2d3748;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%234a5568' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 18px;
+  padding-right: 50px;
+}
+
+.section-select select:hover {
+  border-color: #a0aec0;
+}
+
+.section-select select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.section-select select.selected {
+  border-color: #48bb78;
+  background-color: #f0fff4;
+}
+
+/* Nouvelle section d'options */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.option-card {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.option-card:hover {
+  border-color: #a0aec0;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.option-card.selected {
+  border-color: #667eea;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+}
+
+.option-icon {
+  font-size: 1.8rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.option-card.selected .option-icon {
+  color: #48bb78;
+}
+
+.option-content {
+  flex: 1;
+}
+
+.option-content h3 {
+  color: #2d3748;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.option-content p {
+  color: #718096;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Résumé de sélection */
+.selection-resume {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-radius: 15px;
+  padding: 30px;
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.selection-resume h3 {
+  color: #2d3748;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.resume-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.resume-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+}
+
+.resume-item .label {
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.resume-item .value {
+  color: #2d3748;
+  font-weight: 600;
+  background: #667eea;
+  color: white;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Bouton Accéder */
+.btn-acceder {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 20px 40px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+}
+
+.btn-acceder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn-acceder:hover::before {
+  left: 100%;
+}
+
+.btn-acceder:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+}
+
+.btn-acceder:active {
+  transform: translateY(-1px);
+}
+
+.btn-acceder:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-acceder:disabled:hover::before {
+  left: -100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .accueil-simple {
+    padding: 40px 30px;
+  }
+  
+  .en-tete-simple h1 {
+    font-size: 2.5rem;
+  }
+  
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-select {
+    padding: 25px;
+  }
+  
+  .btn-acceder {
+    padding: 18px 30px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .accueil-simple {
+    padding: 30px 20px;
+  }
+  
+  .en-tete-simple h1 {
+    font-size: 2rem;
+  }
+  
+  .section-select h2 {
+    font-size: 1.2rem;
+  }
+  
+  .option-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .resume-item {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
