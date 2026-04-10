@@ -36,7 +36,7 @@ function Accueil() {
 
       
       <div style={{ textAlign: "center", marginTop: "50px" }}>
-        <h1>Bienvenue ! 🎉</h1>
+        <h1>Bonjour a tous ! 🎉</h1>
         <p>Vous êtes connecté.</p>
       </div>
 
