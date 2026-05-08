@@ -72,7 +72,7 @@ function Etudiant() {
                       <tr><td>Mathématiques</td></tr>
                       <tr><td>Physique-Chimie</td></tr>
                       <tr><td>Français</td></tr>
-                      <tr><td>Anglais</td></tr>
+                      <tr><td>Arabe</td></tr>
                       <tr><td>Histoire-Géo</td></tr>
                     </tbody>
                   </table>
