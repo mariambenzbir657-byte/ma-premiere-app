@@ -1,19 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import './Common.css';
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import "./Common.css";
 
 function Etudiant() {
-  const navigate = useNavigate(); 
-  const [ine, setIne] = useState(localStorage.getItem('ine') || '');
-  const [confirmationCode, setConfirmationCode] = useState(localStorage.getItem('confirmationCode') || '');
-  const [captcha, setCaptcha] = useState(localStorage.getItem('captcha') || '');
+  const navigate = useNavigate();
+  const [ine, setIne] = useState(localStorage.getItem("ine") || "");
+  const [confirmationCode, setConfirmationCode] = useState(
+    localStorage.getItem("confirmationCode") || ""
+  );
+  const [captcha, setCaptcha] = useState(localStorage.getItem("captcha") || "");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [selectedOption, setSelectedOption] = useState(null); 
+  const [selectedOption, setSelectedOption] = useState(null);
 
   useEffect(() => {
-    localStorage.setItem('ine', ine);
-    localStorage.setItem('confirmationCode', confirmationCode);
-    localStorage.setItem('captcha', captcha);
+    localStorage.setItem("ine", ine);
+    localStorage.setItem("confirmationCode", confirmationCode);
+    localStorage.setItem("captcha", captcha);
   }, [ine, confirmationCode, captcha]);
 
   const handleSubmit = (e) => {
@@ -44,7 +46,10 @@ function Etudiant() {
           <div className="header">
             <h1>🎓 Espace Étudiant</h1>
             <div className="header-buttons">
-              <button className="back-btn" onClick={() => setSelectedOption(null)}>
+              <button
+                className="back-btn"
+                onClick={() => setSelectedOption(null)}
+              >
                 ← Retour au menu
               </button>
               <button className="logout-btn" onClick={handleLogout}>
@@ -54,12 +59,10 @@ function Etudiant() {
           </div>
 
           <div className="content-section">
-            
-            {selectedOption === 'resultats' && (
+            {selectedOption === "resultats" && (
               <div className="resultats">
                 <h2>📊 Résultats Scolaires</h2>
                 <div className="info-card">
-                
                   <table>
                     <thead>
                       <tr>
@@ -69,11 +72,21 @@ function Etudiant() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td>Mathématiques</td></tr>
-                      <tr><td>Physique-Chimie</td></tr>
-                      <tr><td>Français</td></tr>
-                      <tr><td>Anglais</td></tr>
-                      <tr><td>Histoire-Géo</td></tr>
+                      <tr>
+                        <td>Mathématiques</td>
+                      </tr>
+                      <tr>
+                        <td>Physique-Chimie</td>
+                      </tr>
+                      <tr>
+                        <td>Français</td>
+                      </tr>
+                      <tr>
+                        <td>Anglais</td>
+                      </tr>
+                      <tr>
+                        <td>Histoire-Géo</td>
+                      </tr>
                     </tbody>
                   </table>
                   <div className="stats">
@@ -88,7 +101,7 @@ function Etudiant() {
               </div>
             )}
 
-            {selectedOption === 'absences' && (
+            {selectedOption === "absences" && (
               <div className="absences">
                 <h2>📅 Absences</h2>
                 <div className="info-card">
@@ -113,14 +126,16 @@ function Etudiant() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td>03/12/2025</td></tr>
+                      <tr>
+                        <td>03/12/2025</td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
               </div>
             )}
 
-            {selectedOption === 'emploi' && (
+            {selectedOption === "emploi" && (
               <div className="emploi">
                 <h2>📚 Emploi du Temps</h2>
                 <div className="info-card">
@@ -135,18 +150,43 @@ function Etudiant() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr><td>Lundi</td><td>Mathématiques</td><td>Salle 201</td><td>08h-10h</td></tr>
-                      <tr><td>Lundi</td><td>Physique</td><td>Labo 3</td><td>10h-12h</td></tr>
-                      <tr><td>Mardi</td><td>Français</td><td>Salle 105</td><td>09h-11h</td></tr>
-                      <tr><td>Mercredi</td><td>Anglais</td><td>Salle 203</td><td>08h-10h</td></tr>
-                      <tr><td>Jeudi</td><td>Histoire</td><td>Salle 108</td><td>14h-16h</td></tr>
+                      <tr>
+                        <td>Lundi</td>
+                        <td>Mathématiques</td>
+                        <td>Salle 201</td>
+                        <td>08h-10h</td>
+                      </tr>
+                      <tr>
+                        <td>Lundi</td>
+                        <td>Physique</td>
+                        <td>Labo 3</td>
+                        <td>10h-12h</td>
+                      </tr>
+                      <tr>
+                        <td>Mardi</td>
+                        <td>Français</td>
+                        <td>Salle 105</td>
+                        <td>09h-11h</td>
+                      </tr>
+                      <tr>
+                        <td>Mercredi</td>
+                        <td>Italie</td>
+                        <td>Salle 203</td>
+                        <td>08h-10h</td>
+                      </tr>
+                      <tr>
+                        <td>Jeudi</td>
+                        <td>Histoire</td>
+                        <td>Salle 108</td>
+                        <td>14h-16h</td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
               </div>
             )}
 
-            {selectedOption === 'documents' && (
+            {selectedOption === "documents" && (
               <div className="documents">
                 <h2>📄 Documents</h2>
                 <div className="info-card">
@@ -172,7 +212,6 @@ function Etudiant() {
                 </div>
               </div>
             )}
-
           </div>
         </div>
       </div>
@@ -190,30 +229,41 @@ function Etudiant() {
             </button>
           </div>
 
-          
           <div className="options-menu">
             <h3>📁 Menu Principal</h3>
-            
+
             <div className="options-grid">
-              <button className="option-card" onClick={() => setSelectedOption('resultats')}>
+              <button
+                className="option-card"
+                onClick={() => setSelectedOption("resultats")}
+              >
                 <div className="option-icon">📊</div>
                 <h4>Résultats Scolaires</h4>
                 <p>Consulter vos notes et moyennes</p>
               </button>
 
-              <button className="option-card" onClick={() => setSelectedOption('absences')}>
+              <button
+                className="option-card"
+                onClick={() => setSelectedOption("absences")}
+              >
                 <div className="option-icon">📅</div>
                 <h4>Absences</h4>
                 <p>Suivi de vos présences et absences</p>
               </button>
 
-              <button className="option-card" onClick={() => setSelectedOption('emploi')}>
+              <button
+                className="option-card"
+                onClick={() => setSelectedOption("emploi")}
+              >
                 <div className="option-icon">📚</div>
                 <h4>Emploi du Temps</h4>
                 <p>Voir votre planning hebdomadaire</p>
               </button>
 
-              <button className="option-card" onClick={() => setSelectedOption('documents')}>
+              <button
+                className="option-card"
+                onClick={() => setSelectedOption("documents")}
+              >
                 <div className="option-icon">📄</div>
                 <h4>Documents</h4>
                 <p>Télécharger bulletins et attestations</p>
@@ -250,18 +300,18 @@ function Etudiant() {
           onClick={() => navigate(-1)}
           className="btn-retour"
           style={{
-            marginTop: '20px',
-            padding: '8px 16px',
-            backgroundColor: '#ccc',
-            border: 'none',
-            borderRadius: '5px',
-            cursor: 'pointer'
+            marginTop: "20px",
+            padding: "8px 16px",
+            backgroundColor: "#ccc",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
           }}
         >
           ← Retour
         </button>
       </div>
-      
+
       <form onSubmit={handleSubmit} className="login-form">
         <div className="input-group">
           <label>Identifiant (INE) :</label>
